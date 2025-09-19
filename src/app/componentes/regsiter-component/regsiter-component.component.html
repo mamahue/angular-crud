@@ -1,0 +1,42 @@
+<mat-card class="register-card" appearance="outlined">
+  <mat-card-header class="register-header">
+    <mat-card-title class="register-title">Register</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="register-icon">
+      <mat-icon fontIcon="person_add"></mat-icon>
+    </div>
+
+    <form class="register-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input matInput placeholder="Enter your full name" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input matInput placeholder="Choose a username" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" placeholder="Enter your email" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput [type]="hide ? 'password' : 'text'" required>
+        <button mat-icon-button matSuffix type="button" (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+          <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary" class="full-width register-btn">Register</button>
+  </mat-card-actions>
+</mat-card>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,35 @@
+
+<mat-card class="login-card" appearance="outlined">
+  <mat-card-header class="login-header">
+    <mat-card-title class="login-title">Login</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="login-icon">
+      <mat-icon fontIcon="person"></mat-icon>
+    </div>
+
+    <form class="login-form" [formGroup]="loginform">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Username</mat-label>
+        <input formControlName="username" matInput placeholder="Enter your username" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input formControlName="password" matInput [type]="hide ? 'password' : 'text'" required>
+        <button mat-icon-button matSuffix type="button" (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+          <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="ingresar()" class="full-width login-btn">Login</button>
+  </mat-card-actions>
+</mat-card>
+
+
+
+<router-outlet></router-outlet>

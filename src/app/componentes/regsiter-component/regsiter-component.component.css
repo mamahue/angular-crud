@@ -1,0 +1,53 @@
+.register-card {
+  width: 1000px;
+  margin: 50px auto;
+  padding: 25px;
+  border-radius: 12px;
+  background-color: #2196f3;
+}
+
+.register-header {
+  justify-content: center;
+  text-align: center;
+}
+
+.register-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.register-icon {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.register-icon mat-icon {
+  font-size: 55px;
+  color: #4caf50; 
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.full-width {
+  width: 100%;
+
+}
+::ng-deep .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+  background-color: white;
+  border-radius: 12px; /* opcional para suavizar */
+}
+
+.register-btn {
+  padding: 12px 0;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.label-info{
+    background-color: aliceblue;
+}

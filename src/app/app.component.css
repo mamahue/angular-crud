@@ -1,0 +1,46 @@
+.title {
+    text-align: center;
+    padding: 10px;
+      font-weight: bold;
+
+}
+.sidenav-container {
+  height: 100vh;
+}
+.sidenav {
+  width: 220px;
+}
+.spacer {
+  flex: 1 1 auto;
+}
+.content {
+  padding: 16px;
+}
+.nav-container {
+  background: linear-gradient(135deg, #2196f3, #21cbf3); 
+  color: white;
+}
+a.active, button.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+.button-menu.active {
+  background-color: #1976d2; 
+  color: white !important;
+  border-radius: 5px;
+}
+.login-card {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
