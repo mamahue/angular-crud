@@ -6,20 +6,24 @@
    
       <span class="title">MY BASIC CRUD</span>
       <div>
-      <button mat-button routerLink="/login" routerLinkActive="active"  class="button-menu" [routerLinkActiveOptions]="{exact:true}" >Login</button>
+      <button mat-button routerLink="/login" routerLinkActive="active" *ngIf="!authservice.isLoggedIn() " class="button-menu" [routerLinkActiveOptions]="{exact:true}" >Login</button>
 
       </div>
       <div>
-            <button mat-button routerLink="/register" class="button-menu"   routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" >Register</button>
+            <button mat-button routerLink="/register" class="button-menu" *ngIf="!authservice.isLoggedIn() "  routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" >Register</button>
 
       </div>
     
-       <div *ngIf="authservice.isLoggedIn">
-            <button mat-button routerLink="/user" class="button-menu" *ngIf="authservice.isUser"  routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" >User</button>
+       <div>
+            <button mat-button routerLink="/user" class="button-menu" *ngIf="authservice.isLoggedIn() "  routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" >User</button>
 
       </div>
-      <div *ngIf="authservice.isLoggedIn">
-            <button mat-button routerLink="/admin" class="button-menu" *ngIf="authservice.isAdmin"  routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" >Admin panel</button>
+      <div >
+            <button mat-button routerLink="/admin" class="button-menu" *ngIf=" authservice.isLoggedIn()&&authservice.isAdmin()"  routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" >Admin panel</button>
+
+      </div>
+       <div >
+            <button mat-button routerLink="/" class="button-menu"  (click)="authservice.logout()"  *ngIf=" authservice.isLoggedIn()"  routerLinkActive="active"  [routerLinkActiveOptions]="{exact:true}" >salir </button>
 
       </div>
 

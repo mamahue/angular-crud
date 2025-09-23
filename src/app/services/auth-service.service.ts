@@ -1,42 +1,102 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthServiceService {
  private API_SERVER="http://localhost:8080/auth/login/";
+private memoryId: number | null = null;
 
-  constructor( private httpclient:HttpClient) { }
+
+  constructor( private httpclient:HttpClient , @Inject(PLATFORM_ID) private platformId: object ) { }
   private readonly TOKEN_KEY = 'token';
-  private readonly USER_KEY = 'user';
+  private readonly USER_KEY = 'User';
   public loginUser(User:any):Observable<any>{
-    return this.httpclient.post(this.API_SERVER,User);
+            
+       
+    return this.httpclient.post(this.API_SERVER,User  );
+    
+  }
+  
+
+  
+  private get isBrowser(): boolean {
+    return isPlatformBrowser(this.platformId);
   }
   setSession(resp: any): void {
-    localStorage.setItem(this.TOKEN_KEY, resp.token);
-    localStorage.setItem(this.USER_KEY, JSON.stringify(resp.user));
+
+     localStorage.setItem(this.TOKEN_KEY, resp.token);
+
+
+  const userData = {
+    username: resp.username,
+    role: resp.type  ,
+    id: resp.id
+  };
+     
+  localStorage.setItem(this.USER_KEY, JSON.stringify(userData));
+  
   }
 
   getUser(): any {
+    if (!this.isBrowser) return null;
+
     const user = localStorage.getItem(this.USER_KEY);
-    return user ? JSON.parse(user) : null;
+    if (!user || user === 'undefined' || user === 'null') return null;
+
+    try {
+      return JSON.parse(user);
+    } catch {
+      return null;
+    }
   }
 
-  getRoles(): string[] {
-    return this.getUser()?.roles || [];
+   getType(): string | null {
+    return localStorage.getItem('type');
   }
+ getId(): number | null {
+    if (!isPlatformBrowser(this.platformId)) {
+      // 🚨 estás en SSR (Node), no hay localStorage
+      return null;
+    }
+
+    const token = localStorage.getItem("token");
+    if (!token) return null;
+
+    try {
+      const payload = JSON.parse(atob(token.split(".")[1]));
+      return payload.id || null;
+    } catch {
+      return null;
+    }
+  }
+
+
  isLoggedIn(): boolean {
-    return !!localStorage.getItem(this.TOKEN_KEY);
+  if (isPlatformBrowser(this.platformId)) {
+    return !!localStorage.getItem('token');
   }
-  isAdmin(): boolean {
-    return this.isLoggedIn() && this.getRoles().includes('Admin');
-  }
+  return false;
+}
 
-  isUser(): boolean {
-           return this.isLoggedIn() && this.getRoles().includes('Admin') || this.getRoles().includes('User');
+ isAdmin(): boolean {
+  if (isPlatformBrowser(this.platformId)) {
+    const rawUser = localStorage.getItem(this.USER_KEY);
+    if (!rawUser) return false;
+
+    try {
+      const user = JSON.parse(rawUser);
+      return user?.role === 'Admin';
+    } catch (e) {
+      console.error("Error parseando usuario", e);
+      return false;
+    }
   }
+  return false;
+}
 
  
 
