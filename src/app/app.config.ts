@@ -6,10 +6,13 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import { importProvidersFrom } from '@angular/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { LayoutModule } from '@angular/cdk/layout';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { AuthorisetojkenService } from './services/authorisetojken.service'; 
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), 
     provideClientHydration(withEventReplay()),
-    provideNoopAnimations(),importProvidersFrom(LayoutModule),provideHttpClient(withFetch())]
+    provideNoopAnimations(),importProvidersFrom(LayoutModule),provideHttpClient(withFetch()), provideHttpClient(
+      withInterceptors([ AuthorisetojkenService])
+    )]
 };

@@ -1,6 +1,7 @@
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 @Injectable({
   providedIn: 'root'
 })
@@ -9,11 +10,15 @@ export class UserServiceService {
   private userType: string | null = null;
 
   constructor( private httpclient:HttpClient , @Inject(PLATFORM_ID) private platformId: object ) { }
-public  getinfo(id:number):Observable<any>{
-   const token = localStorage.getItem('token');
-  const headers = new HttpHeaders({
-    'Authorization': `Bearer ${token}`
-  });
-    return this.httpclient.get(this.API_SERVER+id+"/",{ headers });
+public getinfo(id: number): Observable<any> {
+    return this.httpclient.get(this.API_SERVER + id + "/");
+  }
+
+  public getallinfo(): Observable<any> {
+    return this.httpclient.get(this.API_SERVER + "list/");
+  }
+
+  public deleteuser(id:number): Observable<any> {
+    return this.httpclient.get(this.API_SERVER +"/delete/"+ id);
   }
 }

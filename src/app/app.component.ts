@@ -8,9 +8,11 @@ import { MatListModule } from '@angular/material/list';
 import { isPlatformBrowser, NgIf } from '@angular/common';
 import { RouterLinkActive } from '@angular/router';
 import { AuthServiceService } from './services/auth-service.service'; 
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AuthorisetojkenService } from './services/authorisetojken.service';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet , MatToolbarModule,MatButton ,MatSidenavModule,MatIconModule,MatListModule , RouterLinkActive ,RouterLink ,NgIf],
+  imports: [RouterOutlet , MatToolbarModule,MatButton ,MatSidenavModule,MatIconModule,MatListModule , RouterLinkActive ,RouterLink ,NgIf ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -18,7 +20,7 @@ export class AppComponent {
   title = 'FrontCrudBasic';
      isBrowser = false;
 
-constructor(@Inject(PLATFORM_ID) private  platformId: Object, public authservice:AuthServiceService){
+constructor(@Inject(PLATFORM_ID) private  platformId: Object, public authservice:AuthServiceService ){
 
  }
  

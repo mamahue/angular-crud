@@ -58,21 +58,21 @@ private memoryId: number | null = null;
     return localStorage.getItem('type');
   }
  getId(): number | null {
-    if (!isPlatformBrowser(this.platformId)) {
-      // 🚨 estás en SSR (Node), no hay localStorage
-      return null;
-    }
+    if (isPlatformBrowser(this.platformId)) {
+      const token = localStorage.getItem('token');
+      if (!token) return null;
 
-    const token = localStorage.getItem("token");
-    if (!token) return null;
-
-    try {
-      const payload = JSON.parse(atob(token.split(".")[1]));
-      return payload.id || null;
-    } catch {
-      return null;
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        return payload.id || null;
+      } catch {
+        return null;
+      }
     }
+    return null; // en SSR nunca hay localStorage
   }
+
+  
 
 
  isLoggedIn(): boolean {

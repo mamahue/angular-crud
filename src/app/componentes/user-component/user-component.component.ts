@@ -26,18 +26,19 @@ constructor(
 
     }
     ngOnInit(): void {
- const id = this.authservice.getId();
-       
+if (isPlatformBrowser(this.platformId)) {
+    const id = this.authservice.getId();
+
     if (id) {
       this.UserService.getinfo(id).subscribe({
-        next: (res) => {
-          this.user = res;
-          console.log(res);
-        },
-        error: (err) => {
-          console.error('Error al traer usuario:', err);
-        }
-      });  }
+        next: (res) => this.user=res,
+        error: (err) => console.error('Error al traer usuario:', err),
+        
+      });
+    } else {
+      console.warn('No se encontró ID en el token');
     }
+  }
+}
 }
 
