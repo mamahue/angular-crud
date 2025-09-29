@@ -8,7 +8,6 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { LayoutModule } from '@angular/cdk/layout';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { AuthorisetojkenService } from './services/authorisetojken.service'; 
-
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), 
     provideClientHydration(withEventReplay()),

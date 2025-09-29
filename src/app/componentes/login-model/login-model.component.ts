@@ -14,6 +14,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { AuthServiceService } from '../../services/auth-service.service';
 import { NgForOf } from '@angular/common';
 import { Router } from '@angular/router';
+import { NotifyServiceService } from '../../services/notify-service.service';
 
 @Component({
   selector: 'app-login-model',standalone: true,
@@ -29,7 +30,7 @@ import { Router } from '@angular/router';
 export class LoginModelComponent {
 loginform !: FormGroup;
   personas: any;
- constructor( public fb :FormBuilder ,public authservice:AuthServiceService , public router:Router){
+ constructor( public fb :FormBuilder ,public authservice:AuthServiceService , public router:Router , public notify: NotifyServiceService){
 
  }
   
@@ -51,9 +52,11 @@ loginform !: FormGroup;
       this.authservice.setSession(resp);
       this.loginform.reset();
       this.router.navigate(['/user']);
+      this.notify.success("entrada con exito")
+   },
+    error: err => {console.error('Error al logear:', err);      this.notify.error("se cometido un error al ingresar el usuario o la contrseña")
 
-    },
-    error: err => console.error('Error al logear:', err)
+    }
   });
    }
 }

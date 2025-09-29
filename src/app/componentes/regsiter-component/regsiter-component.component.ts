@@ -86,7 +86,6 @@ onSubmit() {
       next: resp => {
               this.authservice.setSession(resp);
 
-        console.log('Usuario registrado:', resp);
         this.registerform.reset();
         this.router.navigate(['/user']);
       },
