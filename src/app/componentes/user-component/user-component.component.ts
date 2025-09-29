@@ -1,4 +1,4 @@
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import {ChangeDetectionStrategy, Component, Inject, PLATFORM_ID} from '@angular/core';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
@@ -18,6 +18,7 @@ export class UserComponentComponent {
   user: any;
   isBrowser: boolean;
 personas: any;
+  private router: Router = new Router;
 
 constructor(
            public UserService :UserServiceService, @Inject(PLATFORM_ID) private platformId: Object , public authservice: AuthServiceService
@@ -39,6 +40,21 @@ if (isPlatformBrowser(this.platformId)) {
       console.warn('No se encontró ID en el token');
     }
   }
+
 }
+Actulizar(id:number) {
+if (isPlatformBrowser(this.platformId)) {
+    const id = this.authservice.getId();
+
+    if (id) {
+      this.UserService.getinfo(id).subscribe({
+        next: (res) =>   this.router.navigate(['/register', id]),
+        error: (err) => console.error('Error al traer usuario:', err),
+        
+      });
+    } else {
+      console.warn('No se encontró ID en el token');
+    }
+}}
 }
 

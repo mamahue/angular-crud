@@ -19,6 +19,9 @@ public getinfo(id: number): Observable<any> {
   }
 
   public deleteuser(id:number): Observable<any> {
-    return this.httpclient.get(this.API_SERVER +"/delete/"+ id);
+    return this.httpclient.delete(this.API_SERVER +"delete/"+ id+"/");
+  }
+   public updateuser(id:number,user:any): Observable<any> {
+    return this.httpclient.put(this.API_SERVER+"update/"+id,user);
   }
 }

@@ -1,6 +1,6 @@
 <mat-card class="register-card" appearance="outlined">
   <mat-card-header class="register-header">
-    <mat-card-title class="register-title">Register</mat-card-title>
+    <mat-card-title class="register-title">{{ isEdit ? 'Actualizar' : 'Registraro' }}</mat-card-title>
   </mat-card-header>
 
   <mat-card-content>
@@ -8,7 +8,7 @@
       <mat-icon fontIcon="person_add"></mat-icon>
     </div>
 
-    <form class="register-form" [formGroup]="registerform">
+    <form class="register-form" [formGroup]="registerform" (ngSubmit)="onSubmit()">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Name</mat-label>
         <input  matInput  placeholder="Enter your full name" formControlName="name" required>
@@ -36,12 +36,14 @@
         <mat-label>Rol</mat-label>
         <input matInput placeholder="Enter your rol" required formControlName="type">
       </mat-form-field>
+        <mat-card-actions>
+    <button mat-raised-button color="primary" type="submit"  class="full-width register-btn">    {{ isEdit ? 'Actualizar' : 'Registrar' }}
+</button>
+  </mat-card-actions>
     </form>
   </mat-card-content>
 
-  <mat-card-actions>
-    <button mat-raised-button color="primary" (click)="ingresar()"  class="full-width register-btn">Register</button>
-  </mat-card-actions>
+
 </mat-card>
 
 <router-outlet></router-outlet>

@@ -1,5 +1,5 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Route, Router, RouterOutlet } from '@angular/router';
 import {MatTableModule} from '@angular/material/table';
 import { UserServiceService } from '../../services/user-service.service';
 import { isPlatformBrowser } from '@angular/common';
@@ -16,18 +16,18 @@ import { AuthServiceService } from '../../services/auth-service.service';
 
 export class AdminComponentComponent {
 constructor(
-           public UserService :UserServiceService, @Inject(PLATFORM_ID) private platformId: Object , public authservice: AuthServiceService
+           public UserService :UserServiceService, @Inject(PLATFORM_ID) private platformId: Object , public authservice: AuthServiceService,public router:Router
 ) {
              this.isBrowser = isPlatformBrowser(this.platformId);
 
     }
-deleteUser(arg0: any) {
+deleteUser(id:number) {
 if (isPlatformBrowser(this.platformId)) {
-    const id = this.authservice.getId();
 
     if (id) {
       this.UserService.deleteuser(id).subscribe({
-        next: (res) => console.log(res),
+        next: (res) => {  this.user = this.user.filter((u: any) => u.id !== id); // 👈 actualiza tabla sin recargar
+},
         error: (err) => console.error('Error al traer usuario:', err),
         
       });
@@ -35,24 +35,34 @@ if (isPlatformBrowser(this.platformId)) {
       console.warn('No se encontró ID en el token');
     }
   }}
-editUser(_t66: any) {
-throw new Error('Method not implemented.');
-}
+editUser(id:number) {
+if (isPlatformBrowser(this.platformId)) {
+    const id = this.authservice.getId();
+
+    if (id) {
+      this.UserService.getinfo(id).subscribe({
+        next: (res) =>   this.router.navigate(['/register', id]),
+        error: (err) => console.error('Error al traer usuario:', err),
+        
+      });
+    } else {
+      console.warn('No se encontró ID en el token');
+    }
+}}
   isBrowser: any;
   user:any;
 
 displayedColumns: string[] = ['id', 'name', 'username', 'email','rol','actions'];
     ngOnInit(): void {
-       const token = (typeof window !== 'undefined') ? localStorage.getItem('token') : null;
-console.log('Token en interceptor:', token);
+  if (isPlatformBrowser(this.platformId)) {
+    const token = localStorage.getItem('token');
+    if (token) {
       this.UserService.getallinfo().subscribe({
-        next: (res) => {
-                this.user = res
-        },
-        error: (err) => {
-          console.error('Error a los  usuario:', err);
-        }
-      }); 
+        next: (res) => this.user = res,
+        error: (err) => console.error('Error a los usuarios:', err)
+      });
+    }
+  }
      }
     }
   
