@@ -24,7 +24,7 @@
         <input matInput type="email" placeholder="Enter your email" formControlName="email" required>
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="full-width">
+      <mat-form-field appearance="outline" class="full-width" *ngIf="!isEdit">
         <mat-label>Password</mat-label>
         <input matInput [type]="hide ? 'password' : 'text'" required formControlName="password">
         <button mat-icon-button matSuffix type="button" (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
@@ -32,9 +32,21 @@
         </button>
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Rol</mat-label>
-        <input matInput placeholder="Enter your rol" required formControlName="type">
+          <mat-form-field appearance="outline" class="full-width" *ngIf="isEdit">
+        <mat-label>New Password</mat-label>
+        <input matInput [type]="hide ? 'password' : 'text'"  formControlName="newpassword">
+        <button mat-icon-button matSuffix type="button" (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+          <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline"   class="full-width" *ngIf="!isEdit">
+        <mat-label >Rol</mat-label>
+        <input  matInput placeholder="Enter your rol" required formControlName="type" value="User" readonly>
+      </mat-form-field>
+       <mat-form-field appearance="outline"   class="full-width" *ngIf="isEdit">
+        <mat-label >Rol</mat-label>
+        <input  matInput placeholder="Enter your rol" required formControlName="type" readonly>
       </mat-form-field>
         <mat-card-actions>
     <button mat-raised-button color="primary" type="submit"  class="full-width register-btn">    {{ isEdit ? 'Actualizar' : 'Registrar' }}

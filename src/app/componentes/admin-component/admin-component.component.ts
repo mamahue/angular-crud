@@ -6,9 +6,11 @@ import { isPlatformBrowser } from '@angular/common';
 import { MatButton } from '@angular/material/button';
 import { AuthServiceService } from '../../services/auth-service.service';
 import { NotifyServiceService } from '../../services/notify-service.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { NgIf } from '@angular/common';
 @Component({
   selector: 'app-admin-component',
-  imports: [RouterOutlet ,MatTableModule ,MatButton],
+  imports: [RouterOutlet ,MatTableModule ,MatButton,MatProgressSpinnerModule,NgIf],
   templateUrl: './admin-component.component.html',
   styleUrl: './admin-component.component.css',standalone: true
 })
@@ -24,6 +26,7 @@ constructor(
              this.isBrowser = isPlatformBrowser(this.platformId);
 
     }
+     loading =false;
 
 deleteUser(id:number) {
 if (isPlatformBrowser(this.platformId)) {
@@ -46,11 +49,12 @@ if (isPlatformBrowser(this.platformId)) {
 }
 editUser(id:number) {
 if (isPlatformBrowser(this.platformId)) {
-    const id = this.authservice.getId();
 
     if (id) {
       this.UserService.getinfo(id).subscribe({
         next: (res) =>  {
+              console.log("Usuario traído:", res); // 👈 para ver si viene type o typeUser
+
        this.router.navigate(['/register', id]); this.notify.success("usuario editado con exito")
         } ,
         error: (err) => console.error('Error al traer usuario:', err),
@@ -68,8 +72,11 @@ displayedColumns: string[] = ['id', 'name', 'username', 'email','rol','actions']
   if (isPlatformBrowser(this.platformId)) {
     const token = localStorage.getItem('token');
     if (token) {
+           this.loading =true;
       this.UserService.getallinfo().subscribe({
-        next: (res) => this.user = res,
+        next: (res) => {
+          this.user = res; this.loading = false;
+        },
         error: (err) => console.error('Error a los usuarios:', err)
       });
     }

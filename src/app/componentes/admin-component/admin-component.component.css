@@ -10,3 +10,13 @@ table {
   background: #f44336;
   color: white;
 }
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px; /* dale un espacio visible */
+}
+.mat-progress-spinner circle,
+.mat-spinner circle {
+  stroke: #1976d2; 
+}

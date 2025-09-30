@@ -1,5 +1,11 @@
-
-<mat-card class="example-card" appearance="outlined" *ngIf="user">
+<div *ngIf="loading" class="spinner-container">
+  <mat-progress-spinner 
+    mode="indeterminate" 
+    diameter="50" 
+    color="primary">
+  </mat-progress-spinner>
+</div>
+<mat-card class="example-card" appearance="outlined" *ngIf="user && !loading" >
   <mat-card-header>
     <div mat-card-avatar class="example-header-image"></div>
     <mat-card-title>{{ user.name }}</mat-card-title>

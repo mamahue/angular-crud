@@ -1,4 +1,15 @@
-<table mat-table  class="mat-elevation-z8"  [dataSource]="user">
+<div *ngIf="loading" class="spinner-container">
+  <mat-progress-spinner 
+    mode="indeterminate" 
+    diameter="50" 
+    color="primary">
+  </mat-progress-spinner>
+</div>
+
+
+
+
+<table mat-table  class="mat-elevation-z8"  [dataSource]="user" *ngIf="!loading">
 
  
   <ng-container matColumnDef="id">

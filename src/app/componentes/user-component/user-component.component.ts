@@ -8,9 +8,11 @@ import { NgIf } from '@angular/common';
 import { NgFor } from '@angular/common';
 import { isPlatformBrowser } from '@angular/common';
 import { AuthServiceService } from '../../services/auth-service.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
 @Component({
   selector: 'app-user-component',standalone: true,
-  imports: [RouterOutlet ,MatButtonModule,MatCardModule,MatButton ,NgIf ],
+  imports: [RouterOutlet ,MatButtonModule,MatCardModule,MatButton ,NgIf ,MatProgressSpinnerModule],
   templateUrl: './user-component.component.html',
   styleUrl: './user-component.component.css'
 })
@@ -19,20 +21,24 @@ export class UserComponentComponent {
   isBrowser: boolean;
 personas: any;
   private router: Router = new Router;
-
 constructor(
            public UserService :UserServiceService, @Inject(PLATFORM_ID) private platformId: Object , public authservice: AuthServiceService
 ) {
              this.isBrowser = isPlatformBrowser(this.platformId);
 
     }
+     loading =false;
+
     ngOnInit(): void {
 if (isPlatformBrowser(this.platformId)) {
     const id = this.authservice.getId();
 
     if (id) {
+      this.loading = true
       this.UserService.getinfo(id).subscribe({
-        next: (res) => this.user=res,
+        next: (res) => {
+          this.user=res; this.loading = false;
+        },
         error: (err) => console.error('Error al traer usuario:', err),
         
       });

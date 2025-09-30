@@ -17,6 +17,7 @@ import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms'
 import { ReactiveFormsModule } from '@angular/forms';
 import { UserServiceService } from '../../services/user-service.service';
 import { AuthServiceService } from '../../services/auth-service.service';
+import { NgIf } from '@angular/common';
 @Component({
   selector: 'app-regsiter-component',
   imports: [RouterOutlet, MatSlideToggleModule, MatAutocompleteModule,
@@ -24,7 +25,7 @@ import { AuthServiceService } from '../../services/auth-service.service';
     MatProgressBarModule,
     MatChipsModule, MatInputModule,
      MatFormFieldModule, FormsModule, MatIconModule,
-      MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardActions,ReactiveFormsModule],
+      MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardActions,ReactiveFormsModule,NgIf],
   templateUrl: './regsiter-component.component.html',
   styleUrl: './regsiter-component.component.css'
   
@@ -42,27 +43,39 @@ userId?: number;
  }
   
  ngOnInit(): void{
-  this.registerform = this.fb.group({
-    id: [null], 
-    name:['',Validators.required],
-    username:['',Validators.required],
-        email:['',Validators.required]
-,    password:['',Validators.required]
-,    type:['',Validators.required]
-
-  }
-  
-  )
   const idFromRoute = this.route.snapshot.paramMap.get('id');
-
-  // 2️⃣ si no hay id en la ruta, tomamos el id del usuario logueado (caso perfil)
   const id = idFromRoute ? +idFromRoute : this.authservice.getId();
 
   if (id) {
     this.isEdit = true;
     this.userId = id;
+    this.registerform = this.fb.group({
+      id: [null],
+      name: ['', Validators.required],
+      username: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      newpassword: [''],  
+      type: ['', Validators.required]
+    });
+
     this.userservie.getinfo(this.userId).subscribe(user => {
-      this.registerform.patchValue(user); // precarga los datos en el form
+ this.registerform.patchValue({
+    id: user.id,
+    name: user.name,
+    username: user.username,
+    email: user.email,
+    type: user.typeUser?.type ?? user.type 
+  });    });
+  } else {
+    
+    this.isEdit = false;
+    this.registerform = this.fb.group({
+      id: [null],
+      name: ['', Validators.required],
+      username: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', Validators.required],
+      type: ['User', Validators.required]
     });
   }
  }
@@ -70,22 +83,26 @@ userId?: number;
 
    
 onSubmit() {
- if (this.registerform.invalid) return;
+if (this.registerform.invalid) return;
 
   if (this.isEdit && this.userId) {
-    this.userservie.updateuser(this.userId, this.registerform.value).subscribe({
+    const updatePayload = this.registerform.value;
+    if (!updatePayload.newpassword) {
+      delete updatePayload.newpassword;
+    }
+
+    this.userservie.updateuser(this.userId, updatePayload).subscribe({
       next: resp => {
-        console.log('Usuario actualizado:', resp);
         this.registerform.reset();
-        this.router.navigate(['/user']); // redirige a lista de usuarios
+        this.router.navigate(['/user']);
       },
       error: err => console.error('Error al actualizar:', err)
     });
   } else {
+    // REGISTER
     this.registerservice.registerUer(this.registerform.value).subscribe({
       next: resp => {
-              this.authservice.setSession(resp);
-
+        this.authservice.setSession(resp);
         this.registerform.reset();
         this.router.navigate(['/user']);
       },
