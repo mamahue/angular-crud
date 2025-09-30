@@ -8,7 +8,8 @@ export const routes: Routes = [ {path:"login", component:LoginModelComponent},
     {path:"register", component:RegsiterComponentComponent},
     {path:"user", component:UserComponentComponent},
     {path:"admin", component:AdminComponentComponent}, 
-    { path: 'register/:id', component: RegsiterComponentComponent }, 
+    { path: 'register/:id', component: RegsiterComponentComponent ,    data: { renderMode: 'ssr' } 
+}, 
     { path: '', redirectTo: '/login' ,pathMatch : 'full'}, 
   { path: '**', redirectTo: '/login' } 
 ];
