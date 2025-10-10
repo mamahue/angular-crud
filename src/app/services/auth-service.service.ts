@@ -7,7 +7,7 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root'
 })
 export class AuthServiceService {
- private API_SERVER="https://basiccrud-production.up.railway.app";
+ private API_SERVER="https://basiccrud-production.up.railway.app/";
 private memoryId: number | null = null;
 
 
