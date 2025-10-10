@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class RegisterserviceService {
- private API_SERVER="https://basiccrud-production.up.railway.app/auth/register/";
+ private API_SERVER="https://basiccrud-app-production.up.railway.app/auth/register/";
   private readonly TOKEN_KEY = 'token';
     private readonly USER_KEY = 'User';
       private userType: string | null = null;
