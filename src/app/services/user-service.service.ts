@@ -6,7 +6,7 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root'
 })
 export class UserServiceService {
- private API_SERVER="https://basiccrud-production.up.railway.app/";
+ private API_SERVER="https://basiccrud-production.up.railway.app/user/";
   private userType: string | null = null;
 
   constructor( private httpclient:HttpClient , @Inject(PLATFORM_ID) private platformId: object ) { }
